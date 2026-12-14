@@ -105,14 +105,30 @@ const demoRequests = [
 {requestId:"REQ-1003",employeeId:"EMP-103",name:"Kabir Verma",email:"kabir@company.com",department:"Finance",designation:"Finance Analyst",joiningDate:"2026-12-22",status:"Pending",tools:["SAP","Email"]}
 ];
 
-function getRequests(){
-let saved=localStorage.getItem("opsdeskRequests");
-if(!saved){
-localStorage.setItem("opsdeskRequests",JSON.stringify(demoRequests));
+function getRequests() {
+let saved = localStorage.getItem("opsdeskRequests");
+
+if (!saved) {
+localStorage.setItem("opsdeskRequests", JSON.stringify(demoRequests));
 return demoRequests;
 }
-try{return JSON.parse(saved)}catch(e){return demoRequests}
+
+try {
+let requests = JSON.parse(saved);
+
+if (!Array.isArray(requests) || requests.length === 0) {
+localStorage.setItem("opsdeskRequests", JSON.stringify(demoRequests));
+return demoRequests;
 }
+
+return requests;
+
+} catch (e) {
+localStorage.setItem("opsdeskRequests", JSON.stringify(demoRequests));
+return demoRequests;
+}
+}
+
 
 let requests=getRequests();
 let currentFilter="All";
