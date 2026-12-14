@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpsDesk | All Requests</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#f5f7fb;color:#25334a}
+.sidebar{width:235px;background:#17243b;color:white;position:fixed;inset:0 auto 0 0;padding:25px 17px}
+.logo{font-size:25px;font-weight:bold;margin-bottom:40px;padding-left:10px}
+.logo span{color:#56c4b5}
+.nav-title{color:#8794aa;font-size:11px;margin:20px 10px 12px}
+.nav-link{display:block;padding:13px 12px;margin-bottom:7px;border-radius:8px;color:#c2ccda;text-decoration:none;font-size:14px}
+.nav-link:hover,.nav-link.active{background:#293a55;color:white}
+.main{margin-left:235px;padding:32px 38px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.muted{color:#8490a2;font-size:13px;margin-top:7px}
+.search{padding:12px;border:1px solid #e0e5ed;border-radius:8px;outline:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.card{background:white;padding:20px;border:1px solid #e8edf3;border-radius:12px}
+.card p{font-size:13px;color:#8490a2}
+.card h2{font-size:27px;margin-top:12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filter{background:white;border:1px solid #e0e6ed;padding:10px 15px;border-radius:7px;cursor:pointer;color:#637187}
+.filter.active,.filter:hover{background:#e4f3f1;color:#207c72;border-color:#b9e0da}
+.table-card{background:white;border:1px solid #e8edf3;border-radius:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th{text-align:left;background:#fafbfd;color:#8490a2;font-size:11px;padding:16px}
+td{padding:17px 16px;border-top:1px solid #edf0f4;font-size:13px}
+.status{padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block}
+.Pending{background:#fff1dc;color:#a86c16}
+.In-Progress{background:#e9efff;color:#536eb0}
+.Completed{background:#e2f5eb;color:#258456}
+.view{background:#edf5f5;color:#238f83;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#17243b88;justify-content:center;align-items:center;padding:15px}
+.modal-box{background:white;padding:25px;border-radius:13px;width:430px;max-width:100%}
+.modal-box h3{margin-bottom:12px}
+.modal-box p{margin:10px 0;color:#637187;font-size:14px}
+.close{float:right;border:0;background:none;font-size:24px;cursor:pointer}
+.empty{text-align:center;padding:30px;color:#8490a2}
+@media(max-width:800px){.sidebar{width:75px;padding:20px 8px}.logo{font-size:17px;padding:0}.nav-link{font-size:0;text-align:center}.nav-title{display:none}.main{margin-left:75px;padding:22px 14px}.cards{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;gap:15px;flex-direction:column}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo">Ops<span>Desk</span></div>
+<div class="nav-title">WORKSPACE</div>
+<a class="nav-link" href="dash.html">⌂ &nbsp; Dashboard</a>
+<a class="nav-link active" href="requests.html">▤ &nbsp; All Requests</a>
+<a class="nav-link" href="access-matrix.html">▦ &nbsp; Access Matrix</a>
+<a class="nav-link" href="new-request.html">＋ &nbsp; New HR Request</a>
+<a class="nav-link" href="provisioning.html">◷ &nbsp; IT Provisioning</a>
+</aside>
+
+<main class="main">
+<div class="top">
+<div>
+<h2>All Requests</h2>
+<p class="muted">View and track employee onboarding requests.</p>
+</div>
+<input class="search" id="search" placeholder="Search employee or ID..." oninput="render()">
+</div>
+
+<section class="cards">
+<div class="card"><p>Total Requests</p><h2 id="total">0</h2></div>
+<div class="card"><p>Pending</p><h2 id="pending">0</h2></div>
+<div class="card"><p>In Progress</p><h2 id="progress">0</h2></div>
+<div class="card"><p>Completed</p><h2 id="completed">0</h2></div>
+</section>
+
+<div class="filters">
+<button class="filter active" onclick="setFilter('All',this)">All Requests</button>
+<button class="filter" onclick="setFilter('Pending',this)">Pending</button>
+<button class="filter" onclick="setFilter('In Progress',this)">In Progress</button>
+<button class="filter" onclick="setFilter('Completed',this)">Completed</button>
+</div>
+
+<section class="table-card">
+<table>
+<thead>
+<tr>
+<th>REQUEST ID</th><th>EMPLOYEE</th><th>DEPARTMENT</th>
+<th>JOINING DATE</th><th>STATUS</th><th>ACTION</th>
+</tr>
+</thead>
+<tbody id="requestRows"></tbody>
+</table>
+</section>
+</main>
+
+<div class="modal" id="detailsModal" onclick="if(event.target===this)closeDetails()">
+<div class="modal-box">
+<button class="close" onclick="closeDetails()">×</button>
+<h3>Request Details</h3>
+<div id="detailsContent"></div>
+</div>
+</div>
+
+<script>
+const demoRequests = [
+{requestId:"REQ-1001",employeeId:"EMP-101",name:"Aarav Sharma",email:"aarav@company.com",department:"DevOps & Cloud",designation:"DevOps Engineer",joiningDate:"2026-12-18",status:"In Progress",tools:["AWS Console","GitHub","Jenkins"]},
+{requestId:"REQ-1002",employeeId:"EMP-102",name:"Diya Mehta",email:"diya@company.com",department:"Engineering",designation:"Software Engineer",joiningDate:"2026-12-20",status:"Completed",tools:["GitHub","Jira","Email"]},
+{requestId:"REQ-1003",employeeId:"EMP-103",name:"Kabir Verma",email:"kabir@company.com",department:"Finance",designation:"Finance Analyst",joiningDate:"2026-12-22",status:"Pending",tools:["SAP","Email"]}
+];
+
+function getRequests(){
+let saved=localStorage.getItem("opsdeskRequests");
+if(!saved){
+localStorage.setItem("opsdeskRequests",JSON.stringify(demoRequests));
+return demoRequests;
+}
+try{return JSON.parse(saved)}catch(e){return demoRequests}
+}
+
+let requests=getRequests();
+let currentFilter="All";
+
+function setFilter(status,button){
+currentFilter=status;
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+}
+
+function render(){
+requests=getRequests();
+document.getElementById("total").textContent=requests.length;
+document.getElementById("pending").textContent=requests.filter(r=>r.status==="Pending").length;
+document.getElementById("progress").textContent=requests.filter(r=>r.status==="In Progress").length;
+document.getElementById("completed").textContent=requests.filter(r=>r.status==="Completed").length;
+
+const query=document.getElementById("search").value.toLowerCase();
+const filtered=requests.filter(r=>{
+const matchesStatus=currentFilter==="All"||r.status===currentFilter;
+const matchesSearch=(r.name+" "+r.employeeId+" "+r.department+" "+r.requestId).toLowerCase().includes(query);
+return matchesStatus&&matchesSearch;
+});
+
+const rows=document.getElementById("requestRows");
+rows.innerHTML="";
+
+if(filtered.length===0){
+rows.innerHTML='<tr><td colspan="6" class="empty">No matching requests found.</td></tr>';
+return;
+}
+
+filtered.forEach(r=>{
+const statusClass=r.status.replace(" ","-");
+rows.innerHTML+=`
+<tr>
+<td><b>${r.requestId}</b></td>
+<td>${r.name}<br><small style="color:#8490a2">${r.employeeId}</small></td>
+<td>${r.department}</td>
+<td>${r.joiningDate}</td>
+<td><span class="status ${statusClass}">${r.status}</span></td>
+<td><button class="view" onclick="viewDetails('${r.requestId}')">View Details →</button></td>
+</tr>`;
+});
+}
+
+function viewDetails(id){
+const r=getRequests().find(item=>item.requestId===id);
+if(!r)return;
+document.getElementById("detailsContent").innerHTML=`
+<p><b>Request ID:</b> ${r.requestId}</p>
+<p><b>Employee:</b> ${r.name}</p>
+<p><b>Employee ID:</b> ${r.employeeId}</p>
+<p><b>Email:</b> ${r.email||"Not provided"}</p>
+<p><b>Department:</b> ${r.department}</p>
+<p><b>Designation:</b> ${r.designation||"Not provided"}</p>
+<p><b>Joining Date:</b> ${r.joiningDate}</p>
+<p><b>Status:</b> ${r.status}</p>
+<p><b>Requested Tools:</b> ${(r.tools||[]).join(", ")}</p>`;
+document.getElementById("detailsModal").style.display="flex";
+}
+
+function closeDetails(){
+document.getElementById("detailsModal").style.display="none";
+}
+
+const params=new URLSearchParams(window.location.search);
+const initialStatus=params.get("status");
+if(["Pending","In Progress","Completed"].includes(initialStatus)){
+currentFilter=initialStatus;
+document.querySelectorAll(".filter").forEach(b=>{
+b.classList.toggle("active",b.textContent.trim()===initialStatus);
+});
+}
+render();
+</script>
+</body>
+</html>

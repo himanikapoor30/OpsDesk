@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpsDesk | IT Provisioning</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+background: #f4f6fa;
+color: #253047;
+}
+
+.sidebar {
+width: 245px;
+background: #17243b;
+color: white;
+padding: 27px 18px;
+position: fixed;
+height: 100vh;
+top: 0;
+left: 0;
+}
+
+.logo {
+font-size: 25px;
+font-weight: 750;
+margin: 0 0 8px 10px;
+}
+
+.logo span {
+color: #53c5b5;
+}
+
+.tagline {
+font-size: 11px;
+color: #aab6c9;
+margin: 0 0 35px 10px;
+letter-spacing: 1px;
+}
+
+.menu-label {
+color: #8291a9;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 1.5px;
+margin: 25px 10px 12px;
+}
+
+.nav-link {
+display: flex;
+align-items: center;
+gap: 13px;
+padding: 13px 12px;
+margin-bottom: 7px;
+border-radius: 9px;
+color: #c4cede;
+text-decoration: none;
+font-size: 13px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+background: #263b58;
+color: white;
+}
+
+.nav-link.active {
+border-left: 3px solid #53c5b5;
+}
+
+.nav-icon {
+width: 20px;
+text-align: center;
+font-size: 17px;
+}
+
+.main {
+margin-left: 245px;
+padding: 30px 35px;
+}
+
+.topbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 28px;
+gap: 15px;
+}
+
+h1 {
+color: #17243b;
+font-size: 25px;
+margin-bottom: 6px;
+}
+
+.subtitle {
+color: #8993a5;
+font-size: 13px;
+}
+
+.profile {
+background: #e1f3f0;
+color: #237f73;
+width: 38px;
+height: 38px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+}
+
+.summary {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 17px;
+margin-bottom: 25px;
+}
+
+.summary-card {
+background: white;
+border: 1px solid #edf0f5;
+border-radius: 12px;
+padding: 19px;
+box-shadow: 0 3px 15px rgba(26,43,72,0.04);
+}
+
+.summary-card p {
+color: #8993a5;
+font-size: 12px;
+margin-bottom: 12px;
+}
+
+.summary-card h2 {
+color: #17243b;
+font-size: 27px;
+}
+
+.panel {
+background: white;
+border-radius: 12px;
+padding: 22px;
+border: 1px solid #edf0f5;
+box-shadow: 0 3px 15px rgba(26,43,72,0.04);
+margin-bottom: 20px;
+}
+
+.panel-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+gap: 12px;
+}
+
+.panel-heading h2 {
+font-size: 16px;
+}
+
+.panel-heading p {
+color: #9aa3b1;
+font-size: 11px;
+margin-top: 5px;
+}
+
+.search {
+padding: 10px 12px;
+border: 1px solid #e3e8ef;
+border-radius: 8px;
+outline: none;
+font-size: 12px;
+width: 230px;
+}
+
+.search:focus {
+border-color: #53b9aa;
+}
+
+.request-card {
+border: 1px solid #edf0f5;
+border-radius: 10px;
+padding: 18px;
+margin-bottom: 16px;
+}
+
+.request-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 12px;
+margin-bottom: 15px;
+}
+
+.employee-name {
+font-size: 14px;
+font-weight: 700;
+color: #253047;
+}
+
+.employee-info {
+font-size: 11px;
+color: #929cac;
+margin-top: 5px;
+line-height: 1.6;
+}
+
+.status {
+display: inline-block;
+padding: 6px 10px;
+border-radius: 20px;
+font-size: 10px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.pending {
+background: #fff1e5;
+color: #c27a31;
+}
+
+.in-progress {
+background: #eaf1ff;
+color: #5279c9;
+}
+
+.completed {
+background: #e5f6f0;
+color: #31977e;
+}
+
+.tool-heading {
+font-size: 11px;
+color: #8993a5;
+font-weight: 700;
+text-transform: uppercase;
+margin: 17px 0 10px;
+}
+
+.tool-row {
+display: grid;
+grid-template-columns: 1fr 190px;
+align-items: center;
+gap: 12px;
+padding: 11px 0;
+border-top: 1px solid #f0f2f6;
+font-size: 12px;
+}
+
+.tool-row select {
+width: 100%;
+padding: 9px;
+border: 1px solid #e3e8ef;
+border-radius: 7px;
+background: white;
+color: #536074;
+outline: none;
+font-size: 12px;
+}
+
+.tool-row select:focus {
+border-color: #53b9aa;
+}
+
+.request-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 16px;
+gap: 12px;
+}
+
+.progress-text {
+color: #8993a5;
+font-size: 11px;
+}
+
+.save-btn {
+background: #258f83;
+color: white;
+border: none;
+border-radius: 7px;
+padding: 10px 16px;
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+}
+
+.save-btn:hover {
+background: #19766c;
+}
+
+.empty {
+text-align: center;
+color: #929cac;
+padding: 35px 10px;
+font-size: 13px;
+}
+
+.footer {
+text-align: center;
+color: #a0a8b5;
+font-size: 10px;
+padding: 20px 0;
+}
+
+@media(max-width: 900px) {
+.summary {
+grid-template-columns: 1fr 1fr;
+}
+}
+
+@media(max-width: 700px) {
+.sidebar {
+width: 65px;
+padding: 20px 8px;
+}
+
+.logo {
+font-size: 16px;
+margin-left: 5px;
+}
+
+.tagline,
+.menu-label,
+.nav-link span:last-child {
+display: none;
+}
+
+.nav-link {
+justify-content: center;
+padding: 13px 5px;
+}
+
+.main {
+margin-left: 65px;
+padding: 20px 12px;
+}
+
+.summary {
+grid-template-columns: 1fr;
+}
+
+.tool-row {
+grid-template-columns: 1fr;
+}
+
+.panel-heading {
+align-items: flex-start;
+flex-direction: column;
+}
+
+.search {
+width: 100%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="logo">Ops<span>Desk</span></div>
+<div class="tagline">ONBOARDING MANAGEMENT</div>
+
+<div class="menu-label">WORKSPACE</div>
+
+<a href="dash.html" class="nav-link">
+<span class="nav-icon">▦</span>
+<span>Dashboard</span>
+</a>
+
+<a href="requests.html" class="nav-link">
+<span class="nav-icon">☷</span>
+<span>All Requests</span>
+</a>
+
+<a href="new-request.html" class="nav-link">
+<span class="nav-icon">＋</span>
+<span>New HR Request</span>
+</a>
+
+<div class="menu-label">IT MANAGEMENT</div>
+
+<a href="provisioning.html" class="nav-link active">
+<span class="nav-icon">⚙</span>
+<span>IT Provisioning</span>
+</a>
+
+<a href="access-matrix.html" class="nav-link">
+<span class="nav-icon">▤</span>
+<span>Access Matrix</span>
+</a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+<div>
+<h1>IT Provisioning</h1>
+<p class="subtitle">
+Manage employee access and track provisioning progress.
+</p>
+</div>
+<div class="profile">IT</div>
+</header>
+
+<!-- SUMMARY -->
+<section class="summary">
+
+<div class="summary-card">
+<p>Total Requests</p>
+<h2 id="totalCount">0</h2>
+</div>
+
+<div class="summary-card">
+<p>Pending Requests</p>
+<h2 id="pendingCount">0</h2>
+</div>
+
+<div class="summary-card">
+<p>Completed Requests</p>
+<h2 id="completedCount">0</h2>
+</div>
+
+</section>
+
+<!-- REQUEST LIST -->
+<section class="panel">
+
+<div class="panel-heading">
+<div>
+<h2>Provisioning Queue</h2>
+<p>Update the status of each requested tool.</p>
+</div>
+
+<input
+type="text"
+id="searchInput"
+class="search"
+placeholder="Search employee or ID..."
+oninput="renderRequests()">
+</div>
+
+<div id="requestList"></div>
+
+</section>
+
+<div class="footer">
+OpsDesk — Employee Onboarding & IT Access Management Portal
+</div>
+
+</main>
+
+<script>
+
+/* GET REQUESTS FROM LOCAL STORAGE */
+function getRequests() {
+try {
+return JSON.parse(localStorage.getItem("opsdeskRequests")) || [];
+} catch (error) {
+return [];
+}
+}
+
+/* SAVE REQUESTS TO LOCAL STORAGE */
+function saveRequests(requests) {
+localStorage.setItem("opsdeskRequests", JSON.stringify(requests));
+}
+
+/* CONVERT OLD TOOL FORMAT INTO NEW TOOL FORMAT */
+function normalizeTools(request) {
+if (!Array.isArray(request.tools)) {
+request.tools = [];
+}
+
+request.tools = request.tools.map(function(tool) {
+if (typeof tool === "string") {
+return {
+name: tool,
+status: "Pending"
+};
+}
+
+return {
+name: tool.name || "Unnamed Tool",
+status: tool.status || "Pending"
+};
+});
+
+return request;
+}
+
+/* CALCULATE OVERALL REQUEST STATUS */
+function calculateRequestStatus(request) {
+let tools = request.tools || [];
+
+if (tools.length === 0) {
+request.status = "Pending";
+return request.status;
+}
+
+let provisionedCount = tools.filter(function(tool) {
+return tool.status === "Provisioned";
+}).length;
+
+let inProgressCount = tools.filter(function(tool) {
+return tool.status === "In Progress" ||
+tool.status === "Provisioned";
+}).length;
+
+if (provisionedCount === tools.length) {
+request.status = "Completed";
+} else if (inProgressCount > 0) {
+request.status = "In Progress";
+} else {
+request.status = "Pending";
+}
+
+return request.status;
+}
+
+/* STATUS DESIGN */
+function statusClass(status) {
+if (status === "Completed") {
+return "completed";
+}
+
+if (status === "In Progress") {
+return "in-progress";
+}
+
+return "pending";
+}
+
+/* UPDATE SUMMARY COUNTS */
+function updateSummary(requests) {
+let total = requests.length;
+
+let pending = requests.filter(function(request) {
+return request.status === "Pending";
+}).length;
+
+let completed = requests.filter(function(request) {
+return request.status === "Completed";
+}).length;
+
+document.getElementById("totalCount").textContent = total;
+document.getElementById("pendingCount").textContent = pending;
+document.getElementById("completedCount").textContent = completed;
+}
+
+/* DISPLAY ALL REQUESTS */
+function renderRequests() {
+let requests = getRequests();
+
+requests = requests.map(function(request) {
+normalizeTools(request);
+calculateRequestStatus(request);
+return request;
+});
+
+saveRequests(requests);
+updateSummary(requests);
+
+let search = document.getElementById("searchInput")
+.value.toLowerCase();
+
+let filtered = requests.filter(function(request) {
+return (request.name || "").toLowerCase().includes(search) ||
+(request.employeeId || "").toLowerCase().includes(search) ||
+(request.requestId || "").toLowerCase().includes(search);
+});
+
+let list = document.getElementById("requestList");
+list.innerHTML = "";
+
+if (filtered.length === 0) {
+list.innerHTML = `
+<div class="empty">
+No requests found. Submit an HR request first.
+</div>
+`;
+return;
+}
+
+filtered.forEach(function(request) {
+
+let requestIndex = requests.findIndex(function(item) {
+return item.requestId === request.requestId;
+});
+
+let provisioned = request.tools.filter(function(tool) {
+return tool.status === "Provisioned";
+}).length;
+
+let progress = request.tools.length > 0
+? Math.round((provisioned / request.tools.length) * 100)
+: 0;
+
+let card = document.createElement("div");
+card.className = "request-card";
+
+let toolHTML = "";
+
+request.tools.forEach(function(tool, toolIndex) {
+toolHTML += `
+<div class="tool-row">
+<span>${escapeHTML(tool.name)}</span>
+
+<select
+onchange="changeToolStatus(${requestIndex}, ${toolIndex}, this.value)">
+
+<option value="Pending"
+${tool.status === "Pending" ? "selected" : ""}>
+Pending
+</option>
+
+<option value="In Progress"
+${tool.status === "In Progress" ? "selected" : ""}>
+In Progress
+</option>
+
+<option value="Provisioned"
+${tool.status === "Provisioned" ? "selected" : ""}>
+Provisioned
+</option>
+
+</select>
+</div>
+`;
+});
+
+card.innerHTML = `
+<div class="request-header">
+<div>
+<div class="employee-name">
+${escapeHTML(request.name || "Unnamed Employee")}
+</div>
+
+<div class="employee-info">
+Request ID: ${escapeHTML(request.requestId || "N/A")}<br>
+Employee ID: ${escapeHTML(request.employeeId || "N/A")}<br>
+Department: ${escapeHTML(request.department || "N/A")}<br>
+Joining Date: ${escapeHTML(request.joiningDate || "N/A")}
+</div>
+</div>
+
+<span class="status ${statusClass(request.status)}">
+${escapeHTML(request.status)}
+</span>
+</div>
+
+<div class="tool-heading">Requested Tools & Access</div>
+
+${toolHTML || '<div class="employee-info">No tools requested.</div>'}
+
+<div class="request-footer">
+<span class="progress-text">
+Readiness: ${progress}%
+(${provisioned}/${request.tools.length} tools provisioned)
+</span>
+
+<button class="save-btn"
+onclick="saveRequest(${requestIndex})">
+Save Updates
+</button>
+</div>
+`;
+
+list.appendChild(card);
+});
+}
+
+/* CHANGE INDIVIDUAL TOOL STATUS */
+function changeToolStatus(requestIndex, toolIndex, newStatus) {
+let requests = getRequests();
+
+if (!requests[requestIndex] ||
+!requests[requestIndex].tools ||
+!requests[requestIndex].tools[toolIndex]) {
+return;
+}
+
+normalizeTools(requests[requestIndex]);
+
+requests[requestIndex].tools[toolIndex].status = newStatus;
+
+saveRequests(requests);
+}
+
+/* SAVE REQUEST AND UPDATE OVERALL STATUS */
+function saveRequest(requestIndex) {
+let requests = getRequests();
+
+if (!requests[requestIndex]) {
+alert("Request not found.");
+return;
+}
+
+normalizeTools(requests[requestIndex]);
+
+calculateRequestStatus(requests[requestIndex]);
+
+saveRequests(requests);
+
+renderRequests();
+
+alert("Request updated successfully!");
+}
+
+/* SAFE DISPLAY OF TEXT */
+function escapeHTML(value) {
+return String(value).replace(/[&<>"']/g, function(character) {
+let replacements = {
+"&": "&amp;",
+"<": "&lt;",
+">": "&gt;",
+'"': "&quot;",
+"'": "&#39;"
+};
+
+return replacements[character];
+});
+}
+
+/* INITIAL LOAD */
+renderRequests();
+
+/* REFRESH WHEN RETURNING TO PAGE */
+window.addEventListener("pageshow", function() {
+renderRequests();
+});
+
+</script>
+
+</body>
+</html>

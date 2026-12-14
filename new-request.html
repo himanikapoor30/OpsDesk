@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpsDesk | New HR Request</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#f5f7fb;color:#25334a}
+.sidebar{width:235px;background:#17243b;color:white;position:fixed;inset:0 auto 0 0;padding:25px 17px}
+.logo{font-size:25px;font-weight:bold;margin-bottom:40px;padding-left:10px}
+.logo span{color:#56c4b5}
+.nav-title{color:#8794aa;font-size:11px;margin:20px 10px 12px}
+.nav-link{display:block;padding:13px 12px;margin-bottom:7px;border-radius:8px;color:#c2ccda;text-decoration:none;font-size:14px}
+.nav-link:hover,.nav-link.active{background:#293a55;color:white}
+.main{margin-left:235px;padding:32px 38px}
+.muted{color:#8490a2;font-size:13px;margin-top:7px}
+.page-title{margin-bottom:25px}
+.form-card{background:white;border:1px solid #e8edf3;border-radius:12px;padding:28px;max-width:900px}
+.section-title{font-size:17px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:bold;color:#526176}
+.field input,.field select{width:100%;padding:12px;border:1px solid #dfe5ed;border-radius:7px;outline:none;background:white;color:#25334a}
+.field input:focus,.field select:focus{border-color:#56b9ad}
+.full{grid-column:1/-1}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.tool{background:#f7f9fc;border:1px solid #e5eaf0;border-radius:8px;padding:12px;font-size:13px;display:flex;gap:9px;align-items:center}
+.tool input{accent-color:#238f83}
+.note{background:#edf6f5;color:#35756e;padding:13px;border-radius:8px;font-size:13px;margin:22px 0;line-height:1.5}
+.actions{display:flex;gap:12px;justify-content:flex-end;margin-top:25px}
+.primary{background:#238f83;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-weight:bold}
+.secondary{background:white;color:#637187;border:1px solid #dfe5ed;padding:12px 20px;border-radius:8px;cursor:pointer}
+.toast{display:none;position:fixed;bottom:25px;right:25px;background:#17243b;color:white;padding:15px 20px;border-radius:8px}
+@media(max-width:800px){.sidebar{width:75px;padding:20px 8px}.logo{font-size:17px;padding:0}.nav-link{font-size:0;text-align:center}.nav-title{display:none}.main{margin-left:75px;padding:22px 14px}.form-grid{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="logo">Ops<span>Desk</span></div>
+<div class="nav-title">WORKSPACE</div>
+<a class="nav-link" href="dash.html">⌂ &nbsp; Dashboard</a>
+<a class="nav-link" href="requests.html">▤ &nbsp; All Requests</a>
+<a class="nav-link" href="access-matrix.html">▦ &nbsp; Access Matrix</a>
+<a class="nav-link active" href="new-request.html">＋ &nbsp; New HR Request</a>
+<a class="nav-link" href="provisioning.html">◷ &nbsp; IT Provisioning</a>
+</aside>
+
+<main class="main">
+<div class="page-title">
+<h2>Create Onboarding Request</h2>
+<p class="muted">Submit employee details and request the required IT access.</p>
+</div>
+
+<form class="form-card" id="requestForm">
+<h3 class="section-title">Employee Information</h3>
+
+<div class="form-grid">
+<div class="field">
+<label for="employeeId">Employee ID *</label>
+<input id="employeeId" required placeholder="e.g. EMP-104">
+</div>
+
+<div class="field">
+<label for="fullName">Full Name *</label>
+<input id="fullName" required placeholder="Enter employee name">
+</div>
+
+<div class="field">
+<label for="email">Official Email *</label>
+<input id="email" type="email" required placeholder="name@company.com">
+</div>
+
+<div class="field">
+<label for="department">Department *</label>
+<select id="department" required>
+<option value="">Select department</option>
+<option>Engineering</option>
+<option>DevOps & Cloud</option>
+<option>Finance</option>
+<option>Human Resources</option>
+</select>
+</div>
+
+<div class="field">
+<label for="designation">Designation *</label>
+<input id="designation" required placeholder="Enter designation">
+</div>
+
+<div class="field">
+<label for="joiningDate">Joining Date *</label>
+<input id="joiningDate" type="date" required>
+</div>
+</div>
+
+<div style="margin-top:30px">
+<h3 class="section-title">Requested IT Access</h3>
+<p class="muted">Select the tools this employee needs.</p>
+
+<div class="tools" id="toolOptions">
+<label class="tool"><input type="checkbox" value="Corporate Email"> Corporate Email</label>
+<label class="tool"><input type="checkbox" value="Slack"> Slack</label>
+<label class="tool"><input type="checkbox" value="VPN"> VPN</label>
+<label class="tool"><input type="checkbox" value="GitHub"> GitHub</label>
+<label class="tool"><input type="checkbox" value="AWS Console"> AWS Console</label>
+<label class="tool"><input type="checkbox" value="Jenkins"> Jenkins</label>
+<label class="tool"><input type="checkbox" value="Jira"> Jira</label>
+<label class="tool"><input type="checkbox" value="Microsoft Teams"> Microsoft Teams</label>
+<label class="tool"><input type="checkbox" value="SharePoint"> SharePoint</label>
+</div>
+</div>
+
+<div class="note">
+<b>Note:</b> Submitting this form creates an onboarding request for the IT team.
+The request will initially have Pending status.
+</div>
+
+<div class="actions">
+<button type="reset" class="secondary" onclick="clearTemplate()">Clear Form</button>
+<button type="submit" class="primary">Submit Request →</button>
+</div>
+</form>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const form=document.getElementById("requestForm");
+const checkboxes=document.querySelectorAll('#toolOptions input[type="checkbox"]');
+
+function getRequests(){
+try{return JSON.parse(localStorage.getItem("opsdeskRequests"))||[]}catch(e){return []}
+}
+
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.style.display="block";
+setTimeout(()=>toast.style.display="none",2500);
+}
+
+// LOAD ACCESS MATRIX TEMPLATE IF SELECTED
+const savedTemplate=localStorage.getItem("selectedTemplate");
+
+if(savedTemplate){
+try{
+const template=JSON.parse(savedTemplate);
+document.getElementById("department").value=template.department;
+
+checkboxes.forEach(box=>{
+if(template.tools.includes(box.value)){
+box.checked=true;
+}
+});
+
+localStorage.removeItem("selectedTemplate");
+}catch(e){
+localStorage.removeItem("selectedTemplate");
+}
+}
+
+function clearTemplate(){
+checkboxes.forEach(box=>box.checked=false);
+}
+
+form.addEventListener("submit",function(event){
+event.preventDefault();
+
+const employeeId=document.getElementById("employeeId").value.trim();
+const name=document.getElementById("fullName").value.trim();
+const email=document.getElementById("email").value.trim();
+const department=document.getElementById("department").value;
+const designation=document.getElementById("designation").value.trim();
+const joiningDate=document.getElementById("joiningDate").value;
+
+const tools=[...checkboxes]
+.filter(box=>box.checked)
+.map(box=>box.value);
+
+if(tools.length===0){
+showToast("Please select at least one IT tool.");
+return;
+}
+
+const requests=getRequests();
+
+const duplicate=requests.some(r=>
+r.employeeId.toLowerCase()===employeeId.toLowerCase()
+);
+
+if(duplicate){
+showToast("This Employee ID already exists.");
+return;
+}
+
+const newRequest={
+requestId:"REQ-"+Date.now().toString().slice(-6),
+employeeId:employeeId,
+name:name,
+email:email,
+department:department,
+designation:designation,
+joiningDate:joiningDate,
+tools:tools,
+status:"Pending"
+};
+
+requests.push(newRequest);
+
+localStorage.setItem("opsdeskRequests",JSON.stringify(requests));
+
+showToast("Request submitted successfully!");
+
+form.reset();
+
+setTimeout(()=>{
+window.location.href="requests.html";
+},900);
+});
+</script>
+
+</body>
+</html>

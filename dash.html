@@ -1,0 +1,1481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpsDesk | Operations Dashboard</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+--navy: #18283f;
+--teal: #239b91;
+--teal-light: #e4f4f1;
+--background: #f5f7fa;
+--text: #26364b;
+--muted: #8995a6;
+--border: #e9edf2;
+--white: #ffffff;
+}
+
+body {
+background: var(--background);
+color: var(--text);
+}
+
+/* ICONS */
+.icon {
+width: 19px;
+height: 19px;
+display: inline-block;
+vertical-align: middle;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+
+/* SIDEBAR */
+.sidebar {
+width: 250px;
+height: 100vh;
+position: fixed;
+background: var(--navy);
+color: white;
+padding: 27px 19px;
+display: flex;
+flex-direction: column;
+z-index: 5;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 11px;
+margin: 0 8px 7px;
+}
+
+.brand-icon {
+width: 38px;
+height: 38px;
+background: var(--teal);
+border-radius: 11px;
+display: grid;
+place-items: center;
+}
+
+.brand-icon .icon {
+width: 23px;
+height: 23px;
+}
+
+.brand-name {
+font-size: 23px;
+font-weight: 750;
+letter-spacing: 1px;
+}
+
+.brand-name span {
+color: #65c9bb;
+}
+
+.brand-subtitle {
+color: #9aaabe;
+font-size: 10px;
+margin: 0 8px 43px;
+letter-spacing: 1.8px;
+}
+
+.nav-heading {
+font-size: 10px;
+letter-spacing: 1.7px;
+color: #8495ac;
+margin: 0 10px 14px;
+}
+
+.nav-link {
+display: flex;
+align-items: center;
+gap: 13px;
+padding: 13px 12px;
+margin-bottom: 7px;
+text-decoration: none;
+color: #bac6d5;
+font-size: 13px;
+border-radius: 8px;
+transition: .2s;
+}
+
+.nav-link:hover {
+background: #293c57;
+color: white;
+transform: translateX(3px);
+}
+
+.nav-link.active {
+background: #2c465f;
+color: white;
+border-left: 3px solid #59c6b5;
+}
+
+.nav-link.active .icon {
+color: #70d3c3;
+}
+
+.sidebar-bottom {
+margin-top: auto;
+}
+
+.help-card {
+background: #263c57;
+border-radius: 10px;
+padding: 16px;
+margin-bottom: 20px;
+}
+
+.help-card p {
+font-size: 11px;
+color: #b7c5d5;
+margin-top: 8px;
+line-height: 1.6;
+}
+
+.profile {
+display: flex;
+align-items: center;
+gap: 11px;
+padding: 14px 5px 0;
+border-top: 1px solid #394b63;
+}
+
+.avatar {
+background: #d9efec;
+color: #167a72;
+border-radius: 50%;
+width: 37px;
+height: 37px;
+display: grid;
+place-items: center;
+font-weight: bold;
+font-size: 12px;
+}
+
+.profile-name {
+font-size: 12px;
+font-weight: 600;
+}
+
+.profile-role {
+font-size: 10px;
+color: #9caabe;
+margin-top: 4px;
+}
+
+/* MAIN AREA */
+.main {
+margin-left: 250px;
+min-height: 100vh;
+}
+
+.topbar {
+height: 72px;
+background: white;
+border-bottom: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 0 36px;
+}
+
+.breadcrumb {
+font-size: 12px;
+color: var(--muted);
+}
+
+.breadcrumb strong {
+color: var(--text);
+}
+
+.top-actions {
+display: flex;
+align-items: center;
+gap: 18px;
+}
+
+.search {
+position: relative;
+}
+
+.search input {
+width: 225px;
+padding: 11px 12px 11px 37px;
+border: 1px solid var(--border);
+border-radius: 7px;
+outline: none;
+font-size: 11px;
+background: #fafbfd;
+}
+
+.search input:focus {
+border-color: var(--teal);
+}
+
+.search .icon {
+position: absolute;
+left: 11px;
+top: 9px;
+color: #91a0af;
+width: 16px;
+}
+
+.icon-button {
+position: relative;
+background: white;
+border: 1px solid var(--border);
+border-radius: 8px;
+width: 37px;
+height: 37px;
+cursor: pointer;
+color: #657589;
+}
+
+.icon-button:hover {
+background: var(--teal-light);
+color: var(--teal);
+}
+
+.notification-dot {
+position: absolute;
+right: 7px;
+top: 6px;
+width: 7px;
+height: 7px;
+background: #e67b78;
+border-radius: 50%;
+border: 1px solid white;
+}
+
+/* CONTENT */
+.content {
+padding: 33px 36px;
+max-width: 1600px;
+margin: auto;
+}
+
+.heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 28px;
+}
+
+.heading h1 {
+font-size: 25px;
+font-weight: 700;
+letter-spacing: -.5px;
+}
+
+.heading p {
+font-size: 12px;
+color: var(--muted);
+margin-top: 8px;
+}
+
+.primary-button {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+background: var(--teal);
+border: none;
+color: white;
+padding: 12px 17px;
+border-radius: 7px;
+font-size: 12px;
+font-weight: 600;
+cursor: pointer;
+text-decoration: none;
+transition: .2s;
+}
+
+.primary-button:hover {
+background: #187e76;
+transform: translateY(-2px);
+box-shadow: 0 5px 12px #239b9130;
+}
+
+/* KPI CARDS */
+.kpi-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 17px;
+margin-bottom: 23px;
+}
+
+.kpi-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 11px;
+padding: 19px;
+cursor: pointer;
+transition: .25s;
+text-align: left;
+}
+
+.kpi-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 25px #253d5710;
+border-color: #a9d9d2;
+}
+
+.kpi-card.selected {
+border: 1px solid var(--teal);
+box-shadow: 0 0 0 2px #239b9118;
+}
+
+.kpi-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.kpi-label {
+font-size: 11px;
+color: #78879a;
+font-weight: 600;
+}
+
+.kpi-icon {
+width: 38px;
+height: 38px;
+border-radius: 10px;
+display: grid;
+place-items: center;
+}
+
+.kpi-icon .icon {
+width: 20px;
+height: 20px;
+}
+
+.teal-bg { background: #e3f3f0; color: #239b91; }
+.orange-bg { background: #fff1df; color: #d99437; }
+.blue-bg { background: #e8efff; color: #6487c7; }
+.green-bg { background: #e5f4e9; color: #48a16b; }
+
+.kpi-number {
+font-size: 29px;
+font-weight: 750;
+margin: 13px 0 6px;
+color: #25354a;
+}
+
+.kpi-note {
+font-size: 10px;
+color: #98a3b0;
+}
+
+/* CHART AND ACTIVITY */
+.middle-grid {
+display: grid;
+grid-template-columns: 1.5fr 1fr;
+gap: 18px;
+margin-bottom: 22px;
+}
+
+.panel {
+background: white;
+border: 1px solid var(--border);
+border-radius: 11px;
+padding: 21px;
+}
+
+.panel-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 21px;
+}
+
+.panel-heading h2 {
+font-size: 14px;
+}
+
+.panel-heading p {
+color: var(--muted);
+font-size: 10px;
+margin-top: 6px;
+}
+
+.small-select {
+border: 1px solid var(--border);
+padding: 7px;
+border-radius: 6px;
+font-size: 10px;
+color: #64758a;
+background: white;
+}
+
+.chart {
+display: flex;
+align-items: flex-end;
+height: 130px;
+justify-content: space-around;
+border-bottom: 1px solid var(--border);
+background: repeating-linear-gradient(
+to bottom,
+transparent 0px,
+transparent 31px,
+#edf0f4 32px
+);
+}
+
+.chart-column {
+height: 100%;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+align-items: center;
+gap: 7px;
+width: 35px;
+}
+
+.bar-group {
+height: 112px;
+display: flex;
+align-items: flex-end;
+gap: 4px;
+}
+
+.bar {
+width: 12px;
+border-radius: 4px 4px 0 0;
+transition: height .4s;
+}
+
+.bar:hover {
+opacity: .7;
+}
+
+.bar-a { background: #239b91; }
+.bar-b { background: #b9dcd7; }
+
+.chart-label {
+font-size: 9px;
+color: #96a2af;
+}
+
+.legend {
+display: flex;
+gap: 18px;
+margin-top: 15px;
+font-size: 10px;
+color: #78879a;
+}
+
+.legend span {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.legend i {
+width: 8px;
+height: 8px;
+border-radius: 2px;
+background: var(--teal);
+}
+
+.legend .second {
+background: #b9dcd7;
+}
+
+/* ACTIVITY */
+.activity-item {
+display: flex;
+gap: 12px;
+padding-bottom: 17px;
+margin-bottom: 15px;
+border-bottom: 1px solid #f0f2f5;
+}
+
+.activity-item:last-child {
+border: none;
+margin-bottom: 0;
+}
+
+.activity-icon {
+width: 33px;
+height: 33px;
+border-radius: 9px;
+display: grid;
+place-items: center;
+flex-shrink: 0;
+}
+
+.activity-icon .icon {
+width: 16px;
+}
+
+.activity-text {
+font-size: 11px;
+line-height: 1.6;
+}
+
+.activity-text strong {
+color: #34445a;
+}
+
+.activity-time {
+font-size: 9px;
+color: #9ca7b4;
+margin-top: 3px;
+}
+
+/* TABLE */
+.table-panel {
+margin-bottom: 25px;
+}
+
+.table-actions {
+display: flex;
+align-items: center;
+gap: 9px;
+}
+
+.secondary-button {
+border: 1px solid var(--border);
+padding: 8px 11px;
+border-radius: 6px;
+background: white;
+color: #64758a;
+cursor: pointer;
+font-size: 10px;
+}
+
+.secondary-button:hover {
+background: #f4f8f8;
+color: var(--teal);
+}
+
+.table-wrap {
+overflow-x: auto;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+text-align: left;
+min-width: 650px;
+}
+
+th {
+background: #f8fafc;
+color: #8492a3;
+font-size: 9px;
+padding: 13px 11px;
+letter-spacing: .5px;
+}
+
+td {
+padding: 15px 11px;
+border-bottom: 1px solid #edf0f4;
+font-size: 11px;
+}
+
+.employee {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.employee-avatar {
+width: 32px;
+height: 32px;
+display: grid;
+place-items: center;
+border-radius: 9px;
+font-size: 10px;
+font-weight: bold;
+background: #eaf0fa;
+color: #5576aa;
+}
+
+.employee strong {
+font-size: 11px;
+}
+
+.employee small {
+display: block;
+color: #99a5b2;
+font-size: 9px;
+margin-top: 4px;
+}
+
+.status {
+display: inline-block;
+padding: 6px 9px;
+border-radius: 20px;
+font-size: 9px;
+font-weight: 650;
+}
+
+.status.pending { background: #fff1dd; color: #bd7e22; }
+.status.inprogress { background: #eaf0ff; color: #5479bd; }
+.status.completed { background: #e4f4e9; color: #38855b; }
+
+.progress-track {
+width: 85px;
+height: 5px;
+border-radius: 5px;
+background: #edf0f4;
+margin-top: 6px;
+}
+
+.progress-value {
+height: 100%;
+background: var(--teal);
+border-radius: 5px;
+}
+
+.manage-button {
+border: none;
+background: transparent;
+color: var(--teal);
+font-size: 10px;
+font-weight: bold;
+cursor: pointer;
+}
+
+.manage-button:hover {
+text-decoration: underline;
+}
+
+.empty {
+text-align: center;
+padding: 25px;
+color: var(--muted);
+}
+
+/* MODAL */
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: #15243c88;
+z-index: 20;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.modal.show {
+display: flex;
+}
+
+.modal-content {
+background: white;
+width: 430px;
+max-width: 100%;
+padding: 25px;
+border-radius: 13px;
+box-shadow: 0 15px 50px #17263e35;
+}
+
+.modal-header {
+display: flex;
+justify-content: space-between;
+margin-bottom: 22px;
+}
+
+.modal-header h2 {
+font-size: 17px;
+}
+
+.close {
+border: none;
+background: none;
+cursor: pointer;
+font-size: 23px;
+color: #7d8998;
+}
+
+.field {
+margin-bottom: 14px;
+}
+
+.field label {
+display: block;
+font-size: 11px;
+margin-bottom: 7px;
+color: #657589;
+}
+
+.field input,
+.field select {
+width: 100%;
+padding: 11px;
+border: 1px solid var(--border);
+border-radius: 6px;
+font-size: 12px;
+outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+border-color: var(--teal);
+}
+
+.modal-footer {
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+margin-top: 20px;
+}
+
+/* TOAST */
+.toast {
+position: fixed;
+bottom: 25px;
+right: 25px;
+background: #203b50;
+color: white;
+padding: 14px 19px;
+border-radius: 8px;
+font-size: 12px;
+opacity: 0;
+transform: translateY(15px);
+transition: .3s;
+pointer-events: none;
+z-index: 30;
+}
+
+.toast.show {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+.kpi-grid { grid-template-columns: repeat(2, 1fr); }
+.middle-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:700px) {
+.sidebar {
+position: relative;
+width: 100%;
+height: auto;
+}
+.sidebar-bottom { display: none; }
+.brand-subtitle, .nav-heading { display: none; }
+.menu { display: flex; flex-wrap: wrap; margin-top: 20px; }
+.nav-link { padding: 9px; margin-right: 4px; }
+.main { margin-left: 0; }
+.topbar { padding: 0 15px; }
+.search input { width: 130px; }
+.content { padding: 22px 15px; }
+.heading { align-items: flex-start; gap: 15px; flex-direction: column; }
+.kpi-grid { gap: 10px; }
+.kpi-card { padding: 13px; }
+.kpi-number { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="dashboard" viewBox="0 0 24 24">
+<rect x="3" y="3" width="8" height="8" rx="2"/>
+<rect x="13" y="3" width="8" height="5" rx="2"/>
+<rect x="13" y="10" width="8" height="11" rx="2"/>
+<rect x="3" y="13" width="8" height="8" rx="2"/>
+</symbol>
+<symbol id="users" viewBox="0 0 24 24">
+<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+<circle cx="10" cy="7" r="4"/>
+<path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+</symbol>
+<symbol id="grid" viewBox="0 0 24 24">
+<rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+</symbol>
+<symbol id="plus" viewBox="0 0 24 24">
+<path d="M12 5v14M5 12h14"/>
+</symbol>
+<symbol id="clock" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</symbol>
+<symbol id="bell" viewBox="0 0 24 24">
+<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+<path d="M10 21h4"/>
+</symbol>
+<symbol id="search" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="7"/>
+<path d="m20 20-4-4"/>
+</symbol>
+<symbol id="check" viewBox="0 0 24 24">
+<path d="m5 12 4 4L19 6"/>
+</symbol>
+<symbol id="activity" viewBox="0 0 24 24">
+<path d="M3 12h4l3-8 4 16 3-8h4"/>
+</symbol>
+<symbol id="help" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.2-2 3"/>
+<path d="M12 17h.01"/>
+</symbol>
+<symbol id="calendar" viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="16" rx="2"/>
+<path d="M16 3v4M8 3v4M3 10h18"/>
+</symbol>
+</svg>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="brand">
+<div class="brand-icon">
+<svg class="icon"><use href="#grid"/></svg>
+</div>
+<div class="brand-name">OPS<span>DESK</span></div>
+</div>
+
+<div class="brand-subtitle">PEOPLE OPERATIONS PORTAL</div>
+
+<div class="nav-heading">WORKSPACE</div>
+
+<nav class="menu">
+<a href="dash.html" class="nav-link active">
+<svg class="icon"><use href="#dashboard"/></svg>
+Dashboard
+</a>
+
+<a href="access-matrix.html" class="nav-link">
+<svg class="icon"><use href="#grid"/></svg>
+Access Matrix
+</a>
+
+<a href="new-request.html" class="nav-link">
+<svg class="icon"><use href="#plus"/></svg>
+New HR Request
+</a>
+
+<a href="provisioning.html" class="nav-link">
+<svg class="icon"><use href="#clock"/></svg>
+IT Provisioning
+</a>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="help-card">
+<svg class="icon"><use href="#help"/></svg>
+<p><strong>Need assistance?</strong><br>
+Contact your system administrator for support.</p>
+</div>
+
+<div class="profile">
+<div class="avatar">AD</div>
+<div>
+<div class="profile-name">Admin User</div>
+<div class="profile-role">System Administrator</div>
+</div>
+</div>
+</div>
+</aside>
+
+
+<!-- MAIN -->
+<main class="main">
+
+<header class="topbar">
+<div class="breadcrumb">Workspace &nbsp;/&nbsp; <strong>Dashboard</strong></div>
+
+<div class="top-actions">
+<div class="search">
+<svg class="icon"><use href="#search"/></svg>
+<input type="text" id="searchInput"
+placeholder="Search employees...">
+</div>
+
+<button class="icon-button" onclick="showToast('You are all caught up!')" title="Notifications">
+<svg class="icon"><use href="#bell"/></svg>
+<span class="notification-dot"></span>
+</button>
+</div>
+</header>
+
+
+<div class="content">
+
+<div class="heading">
+<div>
+<h1>Good morning, Admin <span style="color:#239b91">✦</span></h1>
+<p>Here's what's happening with your employee onboarding today.</p>
+</div>
+
+<button class="primary-button" onclick="openModal()">
+<svg class="icon"><use href="#plus"/></svg>
+Create New Request
+</button>
+</div>
+
+
+<!-- KPI CARDS -->
+<section class="kpi-grid">
+
+<button class="kpi-card" onclick="window.location.href='requests.html'">
+<div class="kpi-top">
+<span class="kpi-label">TOTAL REQUESTS</span>
+<span class="kpi-icon teal-bg">
+<svg class="icon"><use href="#users"/></svg>
+</span>
+</div>
+<div class="kpi-number" id="totalCount">3</div>
+<div class="kpi-note">All onboarding requests</div>
+</button>
+
+<button class="kpi-card" onclick="window.location.href='requests.html?status=Pending'">
+<div class="kpi-top">
+<span class="kpi-label">PENDING</span>
+<span class="kpi-icon orange-bg">
+<svg class="icon"><use href="#clock"/></svg>
+</span>
+</div>
+<div class="kpi-number" id="pendingCount">1</div>
+<div class="kpi-note">Awaiting IT provisioning</div>
+</button>
+
+<button class="kpi-card" onclick="window.location.href='requests.html?status=In%20Progress'">
+<div class="kpi-top">
+<span class="kpi-label">IN PROGRESS</span>
+<span class="kpi-icon blue-bg">
+<svg class="icon"><use href="#activity"/></svg>
+</span>
+</div>
+<div class="kpi-number" id="progressCount">1</div>
+<div class="kpi-note">Access setup underway</div>
+</button>
+
+<button class="kpi-card" onclick="window.location.href='requests.html?status=Completed'">
+<div class="kpi-top">
+<span class="kpi-label"> COMPLETED:DAY-1 READY</span>
+<span class="kpi-icon green-bg">
+<svg class="icon"><use href="#check"/></svg>
+</span>
+</div>
+<div class="kpi-number" id="readyCount">1</div>
+<div class="kpi-note">All requested tools ready</div>
+</button>
+
+</section>
+
+
+<!-- CHART + ACTIVITY -->
+<section class="middle-grid">
+
+<div class="panel">
+<div class="panel-heading">
+<div>
+<h2>Onboarding Activity</h2>
+<p>Monthly request overview</p>
+</div>
+
+<select class="small-select" id="chartPeriod"
+onchange="updateChart()">
+<option value="monthly">Last 6 months</option>
+<option value="quarterly">Quarterly view</option>
+</select>
+</div>
+
+<div class="chart" id="chartArea">
+<div class="chart-column">
+<div class="bar-group">
+<div class="bar bar-a" style="height:40px"></div>
+<div class="bar bar-b" style="height:25px"></div>
+</div>
+<span class="chart-label">Jul</span>
+</div>
+<div class="chart-column">
+<div class="bar-group">
+<div class="bar bar-a" style="height:65px"></div>
+<div class="bar bar-b" style="height:40px"></div>
+</div>
+<span class="chart-label">Aug</span>
+</div>
+<div class="chart-column">
+<div class="bar-group">
+<div class="bar bar-a" style="height:50px"></div>
+<div class="bar bar-b" style="height:35px"></div>
+</div>
+<span class="chart-label">Sep</span>
+</div>
+<div class="chart-column">
+<div class="bar-group">
+<div class="bar bar-a" style="height:85px"></div>
+<div class="bar bar-b" style="height:55px"></div>
+</div>
+<span class="chart-label">Oct</span>
+</div>
+<div class="chart-column">
+<div class="bar-group">
+<div class="bar bar-a" style="height:70px"></div>
+<div class="bar bar-b" style="height:45px"></div>
+</div>
+<span class="chart-label">Nov</span>
+</div>
+<div class="chart-column">
+<div class="bar-group">
+<div class="bar bar-a" style="height:100px"></div>
+<div class="bar bar-b" style="height:60px"></div>
+</div>
+<span class="chart-label">Dec</span>
+</div>
+</div>
+
+<div class="legend">
+<span><i></i> Requests</span>
+<span><i class="second"></i> Completed</span>
+</div>
+</div>
+
+
+<div class="panel">
+<div class="panel-heading">
+<div>
+<h2>Recent Activity</h2>
+<p>Latest onboarding updates</p>
+</div>
+</div>
+
+<div id="activityList">
+<div class="activity-item">
+<div class="activity-icon teal-bg">
+<svg class="icon"><use href="#plus"/></svg>
+</div>
+<div class="activity-text">
+<strong>New request created</strong><br>
+Aarav Sharma · REQ-1001
+<div class="activity-time">Today · 09:30 AM</div>
+</div>
+</div>
+
+<div class="activity-item">
+<div class="activity-icon green-bg">
+<svg class="icon"><use href="#check"/></svg>
+</div>
+<div class="activity-text">
+<strong>Access provisioning completed</strong><br>
+Diya Mehta · REQ-1002
+<div class="activity-time">Today · 10:15 AM</div>
+</div>
+</div>
+
+<div class="activity-item">
+<div class="activity-icon orange-bg">
+<svg class="icon"><use href="#clock"/></svg>
+</div>
+<div class="activity-text">
+<strong>Request awaiting IT setup</strong><br>
+Kabir Verma · REQ-1003
+<div class="activity-time">Today · 11:00 AM</div>
+</div>
+</div>
+</div>
+</div>
+
+</section>
+
+
+<!-- EMPLOYEE TABLE -->
+<section class="panel table-panel">
+
+<div class="panel-heading">
+<div>
+<h2>Employee Onboarding Requests</h2>
+<p>Track employee access and readiness status</p>
+</div>
+
+<div class="table-actions">
+<button class="secondary-button" onclick="filterStatus('all',null)">
+Clear Filters
+</button>
+</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>EMPLOYEE</th>
+<th>DEPARTMENT</th>
+<th>JOINING DATE</th>
+<th>READINESS</th>
+<th>STATUS</th>
+<th>ACTION</th>
+</tr>
+</thead>
+
+<tbody id="employeeTable"></tbody>
+</table>
+</div>
+
+</section>
+
+</div>
+</main>
+
+
+<!-- NEW REQUEST MODAL -->
+<div class="modal" id="requestModal">
+<div class="modal-content">
+
+<div class="modal-header">
+<h2>Create Onboarding Request</h2>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+
+<form id="requestForm">
+
+<div class="field">
+<label>Employee Full Name</label>
+<input type="text" id="empName" required
+placeholder="Enter employee name">
+</div>
+
+<div class="field">
+<label>Employee ID</label>
+<input type="text" id="empId" required
+placeholder="Example: EMP-104">
+</div>
+
+<div class="field">
+<label>Department</label>
+<select id="department" required>
+<option value="">Select department</option>
+<option>Engineering</option>
+<option>DevOps & Cloud</option>
+<option>Finance</option>
+<option>Human Resources</option>
+</select>
+</div>
+
+<div class="field">
+<label>Joining Date</label>
+<input type="date" id="joiningDate" required>
+</div>
+
+<div class="modal-footer">
+<button type="button" class="secondary-button"
+onclick="closeModal()">Cancel</button>
+
+<button type="submit" class="primary-button">
+Submit Request
+</button>
+</div>
+
+</form>
+</div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+// GET EMPLOYEE REQUESTS FROM SHARED LOCAL STORAGE
+function getEmployees() {
+
+let requests = [];
+
+try {
+requests = JSON.parse(
+localStorage.getItem("opsdeskRequests")
+) || [];
+} catch (error) {
+requests = [];
+}
+
+// Convert request data into dashboard format
+return requests.map(function(r) {
+
+let tools = r.tools || [];
+
+let provisioned = tools.filter(function(tool) {
+return typeof tool === "object" &&
+tool.status === "Provisioned";
+}).length;
+
+let progress = tools.length > 0
+? Math.round((provisioned / tools.length) * 100)
+: 0;
+
+return {
+name: r.name,
+id: r.employeeId,
+department: r.department,
+date: new Date(r.joiningDate + "T00:00:00")
+.toLocaleDateString("en-GB", {
+day: "2-digit",
+month: "short",
+year: "numeric"
+}),
+progress: progress,
+status: r.status
+};
+});
+}
+
+let employees = getEmployees();
+let currentFilter = "all";
+
+
+
+// DISPLAY EMPLOYEES
+function renderEmployees() {
+
+let table = document.getElementById("employeeTable");
+let search = document.getElementById("searchInput")
+.value.toLowerCase();
+
+table.innerHTML = "";
+
+let filteredEmployees = employees.filter(function(emp) {
+
+let matchesStatus =
+currentFilter === "all" ||
+emp.status === currentFilter;
+
+let matchesSearch =
+emp.name.toLowerCase().includes(search) ||
+emp.id.toLowerCase().includes(search) ||
+emp.department.toLowerCase().includes(search);
+
+return matchesStatus && matchesSearch;
+});
+
+if (filteredEmployees.length === 0) {
+table.innerHTML =
+'<tr><td colspan="6" class="empty">No matching employees found.</td></tr>';
+}
+
+filteredEmployees.forEach(function(emp) {
+
+let initials = emp.name.split(" ")
+.map(function(word) { return word[0]; })
+.join("");
+
+let statusClass = "pending";
+
+if (emp.status === "In Progress") {
+statusClass = "inprogress";
+}
+
+if (emp.status === "Completed") {
+statusClass = "completed";
+}
+
+let row = document.createElement("tr");
+
+row.innerHTML = `
+<td>
+<div class="employee">
+<div class="employee-avatar">${initials}</div>
+<div>
+<strong>${emp.name}</strong>
+<small>${emp.id}</small>
+</div>
+</div>
+</td>
+
+<td>${emp.department}</td>
+<td>${emp.date}</td>
+
+<td>
+${emp.progress}%
+<div class="progress-track">
+<div class="progress-value"
+style="width:${emp.progress}%"></div>
+</div>
+</td>
+
+<td>
+<span class="status ${statusClass}">
+${emp.status}
+</span>
+</td>
+
+<td>
+<button class="manage-button"
+onclick="showToast('Open provisioning queue to manage this employee')">
+View Details →
+</button>
+</td>
+`;
+
+table.appendChild(row);
+});
+
+updateCounters();
+}
+
+
+// UPDATE KPI COUNTERS
+function updateCounters() {
+
+document.getElementById("totalCount").textContent =
+employees.length;
+
+document.getElementById("pendingCount").textContent =
+employees.filter(e => e.status === "Pending").length;
+
+document.getElementById("progressCount").textContent =
+employees.filter(e => e.status === "In Progress").length;
+
+document.getElementById("readyCount").textContent =
+employees.filter(e => e.status === "Completed").length;
+}
+
+
+// FILTER EMPLOYEES
+function filterStatus(status, button) {
+
+currentFilter = status;
+
+document.querySelectorAll(".kpi-card").forEach(card => {
+card.classList.remove("selected");
+});
+
+if (button) {
+button.classList.add("selected");
+}
+
+renderEmployees();
+}
+
+
+// SEARCH EMPLOYEES
+document.getElementById("searchInput")
+.addEventListener("input", renderEmployees);
+
+
+// OPEN AND CLOSE MODAL
+function openModal() {
+document.getElementById("requestModal")
+.classList.add("show");
+}
+
+function closeModal() {
+document.getElementById("requestModal")
+.classList.remove("show");
+}
+
+
+// CREATE NEW REQUEST
+document.getElementById("requestForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+let newEmployee = {
+name: document.getElementById("empName").value,
+id: document.getElementById("empId").value,
+department: document.getElementById("department").value,
+date: new Date(
+document.getElementById("joiningDate").value + "T00:00:00"
+).toLocaleDateString("en-GB", {
+day: "2-digit",
+month: "short",
+year: "numeric"
+}),
+progress: 0,
+status: "Pending"
+};
+
+let duplicate = employees.some(emp =>
+emp.id.toLowerCase() === newEmployee.id.toLowerCase()
+);
+
+if (duplicate) {
+showToast("This Employee ID already exists!");
+return;
+}
+
+employees.unshift(newEmployee);
+
+renderEmployees();
+
+closeModal();
+
+this.reset();
+
+showToast("New onboarding request created successfully!");
+});
+
+
+// CHART INTERACTION
+function updateChart() {
+
+let period = document.getElementById("chartPeriod").value;
+
+showToast(
+period === "monthly"
+? "Showing monthly overview"
+: "Showing quarterly overview"
+);
+}
+
+
+// NOTIFICATION
+function showToast(message) {
+
+let toast = document.getElementById("toast");
+
+toast.textContent = message;
+toast.classList.add("show");
+
+setTimeout(function() {
+toast.classList.remove("show");
+}, 2500);
+}
+
+
+// INITIALIZE DASHBOARD
+employees = getEmployees();
+renderEmployees();
+
+// REFRESH WHEN RETURNING TO DASHBOARD
+window.addEventListener("pageshow", function() {
+employees = getEmployees();
+renderEmployees();
+});
+
+// REFRESH IF DATA CHANGES IN ANOTHER TAB
+window.addEventListener("storage", function(event) {
+if (event.key === "opsdeskRequests") {
+employees = getEmployees();
+renderEmployees();
+}
+});
+
+
+
+</script>
+
+</body>
+</html>
+

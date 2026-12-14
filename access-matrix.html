@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpsDesk | Access Matrix</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+
+body {
+background: #f5f7fb;
+color: #25334a;
+display: flex;
+min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+width: 245px;
+background: #17243b;
+color: white;
+padding: 25px 17px;
+min-height: 100vh;
+position: fixed;
+left: 0;
+top: 0;
+}
+
+.logo {
+font-size: 25px;
+font-weight: bold;
+margin-bottom: 40px;
+padding-left: 10px;
+}
+
+.logo span {
+color: #56c4b5;
+}
+
+.nav-title {
+color: #8794aa;
+font-size: 11px;
+letter-spacing: 1px;
+margin: 20px 10px 12px;
+}
+
+.nav-link {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 13px 12px;
+margin-bottom: 7px;
+border-radius: 8px;
+color: #c2ccda;
+text-decoration: none;
+font-size: 14px;
+transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+background: #293a55;
+color: white;
+}
+
+.nav-link.active {
+border-left: 3px solid #56c4b5;
+}
+
+.nav-icon {
+width: 20px;
+text-align: center;
+font-size: 17px;
+}
+
+.profile {
+position: absolute;
+bottom: 25px;
+left: 20px;
+right: 20px;
+border-top: 1px solid #34425a;
+padding-top: 18px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.avatar {
+background: #dce8f5;
+color: #29466a;
+width: 38px;
+height: 38px;
+border-radius: 50%;
+display: grid;
+place-items: center;
+font-weight: bold;
+}
+
+.profile small {
+color: #aab6c7;
+}
+
+/* MAIN CONTENT */
+.main {
+margin-left: 245px;
+width: calc(100% - 245px);
+padding: 32px 38px;
+}
+
+.topbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 30px;
+}
+
+.topbar p {
+color: #8490a2;
+font-size: 13px;
+margin-top: 6px;
+}
+
+.top-actions {
+display: flex;
+gap: 12px;
+align-items: center;
+}
+
+.search {
+padding: 11px 14px;
+border: 1px solid #e0e5ed;
+border-radius: 8px;
+width: 220px;
+outline: none;
+}
+
+.search:focus {
+border-color: #56b9ad;
+}
+
+.notification {
+background: white;
+border: 1px solid #e3e8ef;
+border-radius: 9px;
+padding: 10px 14px;
+cursor: pointer;
+}
+
+.page-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 25px;
+}
+
+.page-heading h2 {
+font-size: 25px;
+}
+
+.page-heading p {
+color: #8490a2;
+font-size: 13px;
+margin-top: 7px;
+}
+
+.primary-btn {
+background: #238f83;
+color: white;
+padding: 12px 18px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-weight: bold;
+transition: 0.2s;
+}
+
+.primary-btn:hover {
+background: #176e66;
+transform: translateY(-1px);
+}
+
+/* SUMMARY CARDS */
+.summary {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 18px;
+margin-bottom: 25px;
+}
+
+.summary-card {
+background: white;
+padding: 20px;
+border-radius: 12px;
+border: 1px solid #e8edf3;
+}
+
+.summary-card p {
+color: #8290a3;
+font-size: 13px;
+}
+
+.summary-card h2 {
+margin-top: 12px;
+font-size: 27px;
+}
+
+.summary-card small {
+color: #238f83;
+}
+
+/* FILTERS */
+.filter-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 15px;
+margin-bottom: 20px;
+flex-wrap: wrap;
+}
+
+.filters {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.filter-btn {
+border: 1px solid #e0e6ed;
+background: white;
+padding: 10px 15px;
+border-radius: 7px;
+cursor: pointer;
+color: #637187;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+background: #e4f3f1;
+color: #207c72;
+border-color: #b9e0da;
+}
+
+/* TABLE */
+.table-card {
+background: white;
+border: 1px solid #e8edf3;
+border-radius: 12px;
+overflow: hidden;
+}
+
+.table-header {
+padding: 21px;
+border-bottom: 1px solid #edf0f4;
+}
+
+.table-header h3 {
+font-size: 17px;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+th {
+text-align: left;
+color: #8490a2;
+font-size: 11px;
+letter-spacing: 0.5px;
+padding: 15px 20px;
+background: #fafbfd;
+}
+
+td {
+padding: 17px 20px;
+border-top: 1px solid #f0f2f5;
+font-size: 13px;
+}
+
+tr:hover {
+background: #fafcfe;
+}
+
+.department {
+font-weight: bold;
+}
+
+.tool-count {
+color: #637187;
+}
+
+.sla {
+color: #526b91;
+font-weight: bold;
+}
+
+.view-btn {
+border: none;
+background: #edf5f5;
+color: #238f83;
+padding: 8px 12px;
+border-radius: 6px;
+cursor: pointer;
+font-weight: bold;
+}
+
+.view-btn:hover {
+background: #d9eeeb;
+}
+
+.empty {
+text-align: center;
+padding: 35px;
+color: #8793a3;
+}
+
+/* MODAL */
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(15, 28, 48, 0.55);
+justify-content: center;
+align-items: center;
+z-index: 10;
+padding: 15px;
+}
+
+.modal-box {
+background: white;
+width: 470px;
+max-width: 100%;
+border-radius: 14px;
+padding: 27px;
+max-height: 85vh;
+overflow-y: auto;
+}
+
+.modal-top {
+display: flex;
+justify-content: space-between;
+margin-bottom: 20px;
+}
+
+.close {
+border: none;
+background: none;
+font-size: 23px;
+cursor: pointer;
+color: #748094;
+}
+
+.modal-box h3 {
+margin-bottom: 7px;
+}
+
+.modal-box p {
+color: #8490a2;
+font-size: 13px;
+line-height: 1.6;
+}
+
+.tool-list {
+margin: 20px 0;
+}
+
+.tool-item {
+display: flex;
+justify-content: space-between;
+padding: 12px 0;
+border-bottom: 1px solid #edf0f4;
+font-size: 14px;
+}
+
+.tool-item span:last-child {
+color: #238f83;
+font-weight: bold;
+}
+
+.modal-actions {
+display: flex;
+justify-content: flex-end;
+margin-top: 20px;
+}
+
+.toast {
+position: fixed;
+bottom: 25px;
+right: 25px;
+background: #17243b;
+color: white;
+padding: 14px 20px;
+border-radius: 8px;
+display: none;
+z-index: 20;
+font-size: 13px;
+}
+
+@media(max-width: 900px) {
+.sidebar {
+width: 75px;
+padding: 20px 10px;
+}
+
+.logo {
+font-size: 18px;
+padding: 0;
+}
+
+.nav-link {
+justify-content: center;
+font-size: 0;
+}
+
+.nav-icon {
+font-size: 19px;
+}
+
+.nav-title, .profile {
+display: none;
+}
+
+.main {
+margin-left: 75px;
+width: calc(100% - 75px);
+padding: 25px 18px;
+}
+
+.summary {
+grid-template-columns: 1fr;
+}
+
+.table-card {
+overflow-x: auto;
+}
+
+table {
+min-width: 750px;
+}
+}
+
+@media(max-width: 550px) {
+.topbar, .page-heading {
+align-items: flex-start;
+flex-direction: column;
+gap: 15px;
+}
+
+.search {
+width: 180px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="logo">Ops<span>Desk</span></div>
+
+<div class="nav-title">WORKSPACE</div>
+
+<a class="nav-link" href="dash.html">
+<span class="nav-icon">⌂</span> Dashboard
+</a>
+
+<a class="nav-link" href="requests.html">
+<span class="nav-icon">▤</span> All Requests
+</a>
+
+<a class="nav-link active" href="access-matrix.html">
+<span class="nav-icon">▦</span> Access Matrix
+</a>
+
+<a class="nav-link" href="new-request.html">
+<span class="nav-icon">＋</span> New HR Request
+</a>
+
+<a class="nav-link" href="provisioning.html">
+<span class="nav-icon">◷</span> IT Provisioning
+</a>
+
+<div class="nav-title">SUPPORT</div>
+
+<a class="nav-link" href="#" onclick="showToast('Help centre coming soon'); return false;">
+<span class="nav-icon">ⓘ</span> Help Centre
+</a>
+
+<div class="profile">
+<div class="avatar">A</div>
+<div>
+<strong>Admin User</strong><br>
+<small>Administrator</small>
+</div>
+</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="topbar">
+<div>
+<h2>Access Management</h2>
+<p>Manage department-wise access permissions</p>
+</div>
+
+<div class="top-actions">
+<input class="search" id="searchInput"
+type="text" placeholder="⌕ Search departments..."
+oninput="renderTable()">
+<button class="notification"
+onclick="showToast('You are all caught up!')">♧</button>
+</div>
+</div>
+
+<div class="page-heading">
+<div>
+<h2>Access Matrix</h2>
+<p>Standard access bundles for different employee roles.</p>
+</div>
+
+<button class="primary-btn" onclick="showToast('Custom template creation will be added later.')">
++ Create Template
+</button>
+</div>
+
+<!-- SUMMARY -->
+<section class="summary">
+<div class="summary-card">
+<p>Total Templates</p>
+<h2 id="totalTemplates">4</h2>
+<small>Available access bundles</small>
+</div>
+
+<div class="summary-card">
+<p>Total Tools</p>
+<h2 id="totalTools">14</h2>
+<small>Across all templates</small>
+</div>
+
+<div class="summary-card">
+<p>Departments Covered</p>
+<h2>4</h2>
+<small>Standardized departments</small>
+</div>
+</section>
+
+<!-- FILTERS -->
+<div class="filter-row">
+<div class="filters">
+<button class="filter-btn active"
+onclick="filterDepartment('All', this)">All</button>
+
+<button class="filter-btn"
+onclick="filterDepartment('Engineering', this)">Engineering</button>
+
+<button class="filter-btn"
+onclick="filterDepartment('DevOps & Cloud', this)">DevOps</button>
+
+<button class="filter-btn"
+onclick="filterDepartment('Finance', this)">Finance</button>
+
+<button class="filter-btn"
+onclick="filterDepartment('Human Resources', this)">HR</button>
+</div>
+</div>
+
+<!-- TABLE -->
+<section class="table-card">
+<div class="table-header">
+<h3>Department Access Templates</h3>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>DEPARTMENT / ROLE</th>
+<th>ACCESS TOOLS</th>
+<th>STANDARD SLA</th>
+<th>DESCRIPTION</th>
+<th>ACTION</th>
+</tr>
+</thead>
+
+<tbody id="templateTable"></tbody>
+</table>
+</section>
+
+</main>
+
+<!-- DETAILS MODAL -->
+<div class="modal" id="detailsModal">
+<div class="modal-box">
+<div class="modal-top">
+<div>
+<h3 id="modalTitle">Template Details</h3>
+<p id="modalDescription"></p>
+</div>
+<button class="close" onclick="closeModal()">×</button>
+</div>
+
+<h4>Included Access Tools</h4>
+
+<div class="tool-list" id="modalTools"></div>
+
+<div class="modal-actions">
+<button class="primary-btn" id="useTemplateBtn"
+onclick="useTemplate()">Use This Template</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// DEPARTMENT ACCESS DATA
+const templates = [
+{
+department: "DevOps & Cloud",
+role: "DevOps Engineer",
+tools: ["AWS Console", "GitHub", "Jenkins", "Docker", "Kubernetes"],
+sla: "1 Business Day",
+description: "Cloud infrastructure and deployment access."
+},
+
+{
+department: "Engineering",
+role: "Software Engineer",
+tools: ["GitHub", "Jira", "VS Code", "Confluence"],
+sla: "1 Business Day",
+description: "Development and collaboration tools."
+},
+
+{
+department: "Finance",
+role: "Finance Analyst",
+tools: ["SAP", "Microsoft Excel", "Email"],
+sla: "2 Business Days",
+description: "Financial reporting and business applications."
+},
+
+{
+department: "Human Resources",
+role: "HR Executive",
+tools: ["HRMS", "Microsoft Teams", "Email", "SharePoint"],
+sla: "1 Business Day",
+description: "Employee records and HR collaboration tools."
+}
+];
+
+let selectedTemplate = null;
+let currentDepartment = "All";
+
+// DISPLAY TABLE
+function renderTable() {
+
+const table = document.getElementById("templateTable");
+const search = document.getElementById("searchInput")
+.value.toLowerCase();
+
+table.innerHTML = "";
+
+const filtered = templates.filter(item => {
+
+const matchesDepartment =
+currentDepartment === "All" ||
+item.department === currentDepartment;
+
+const matchesSearch =
+item.department.toLowerCase().includes(search) ||
+item.role.toLowerCase().includes(search);
+
+return matchesDepartment && matchesSearch;
+});
+
+if (filtered.length === 0) {
+table.innerHTML =
+'<tr><td colspan="5" class="empty">No matching templates found.</td></tr>';
+return;
+}
+
+filtered.forEach(item => {
+
+const index = templates.indexOf(item);
+
+table.innerHTML += `
+<tr>
+<td>
+<div class="department">${item.department}</div>
+<div style="color:#8994a5;margin-top:5px">
+${item.role}
+</div>
+</td>
+
+<td class="tool-count">${item.tools.length} tools</td>
+
+<td class="sla">${item.sla}</td>
+
+<td>${item.description}</td>
+
+<td>
+<button class="view-btn"
+onclick="openDetails(${index})">
+View Details →
+</button>
+</td>
+</tr>
+`;
+});
+}
+
+// DEPARTMENT FILTER
+function filterDepartment(department, button) {
+
+currentDepartment = department;
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+btn.classList.remove("active");
+});
+
+button.classList.add("active");
+
+renderTable();
+}
+
+// OPEN TEMPLATE DETAILS
+function openDetails(index) {
+
+selectedTemplate = templates[index];
+
+document.getElementById("modalTitle").textContent =
+selectedTemplate.role;
+
+document.getElementById("modalDescription").textContent =
+selectedTemplate.description;
+
+const tools = document.getElementById("modalTools");
+
+tools.innerHTML = "";
+
+selectedTemplate.tools.forEach(tool => {
+
+tools.innerHTML += `
+<div class="tool-item">
+<span>▣ ${tool}</span>
+<span>Included ✓</span>
+</div>
+`;
+});
+
+document.getElementById("detailsModal").style.display = "flex";
+}
+
+// CLOSE MODAL
+function closeModal() {
+document.getElementById("detailsModal").style.display = "none";
+}
+
+// USE TEMPLATE
+function useTemplate() {
+
+if (!selectedTemplate) return;
+
+// Save selected template for the HR request page
+localStorage.setItem(
+"selectedTemplate",
+JSON.stringify(selectedTemplate)
+);
+
+showToast("Template selected! Opening HR request page...");
+
+setTimeout(() => {
+window.location.href = "new-request.html";
+}, 700);
+}
+
+// TOAST MESSAGE
+function showToast(message) {
+
+const toast = document.getElementById("toast");
+
+toast.textContent = message;
+toast.style.display = "block";
+
+setTimeout(() => {
+toast.style.display = "none";
+}, 2500);
+}
+
+// CLOSE MODAL BY CLICKING OUTSIDE
+document.getElementById("detailsModal").addEventListener(
+"click",
+function(event) {
+if (event.target === this) {
+closeModal();
+}
+}
+);
+
+// INITIALIZE PAGE
+renderTable();
+
+</script>
+
+</body>
+</html>
+
